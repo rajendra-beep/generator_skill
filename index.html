@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Generator Skill</title>
+</head>
+<body>
+    <div class="kotak-mesin">
+        <h1>Generator Skill Unik</h1>
+        <p>Masukkan namamu untuk melihat skill tersembunyimu!</p>
+        
+        <input type="text" id="namainput" placeholder="Ketik namamu...">
+        <!-- Teks tombol dan penutup </button> ditambahkan -->
+        <button onclick="cekskill()">Cek Skill</button>
+        
+        <br><br>
+        
+        <!-- Gambar dipisah dari <h2> agar tidak terhapus oleh innerText -->
+        <img id="fotoSkill" src="https://placehold.co/200x200?text=?" width="200">
+        <h2 id="hasilSkill">Skill belum terdeteksi...</h2>
+    </div>
+
+    <script>
+        function cekskill() {
+            let nama = document.getElementById("namainput").value;
+            
+            // Validasi jika nama kosong
+            if (nama.trim() === "") {
+                alert("Isi namamu dulu ya!");
+                return;
+            }
+
+            // Menggunakan huruf S besar agar konsisten & diberi tanda koma
+            let daftarSkill = [
+                "Tendangan jumpa fans",
+                "Pace vario",
+                "Radar wifi",
+                "Aroma bensin",
+                "Rayap besi"
+            ];
+
+            // Link langsung menuju file gambar (Direct Image URL)
+            let daftarGambar = [
+                "https://placehold.co/300x300?text=Tendangan+Jumpa+Fans",
+                "https://image.cermati.com/v1453180093/motorcycles/l4c7iwoxutpljcjb8thc.jpg",
+                "https://media.kasperskydaily.com/wp-content/uploads/sites/92/2015/07/06024607/wifi-radar-featured-1000x1000.jpg",
+                "https://smb-padiumkm-images-public-prod.oss-ap-southeast-5.aliyuncs.com/products/2145/563281/38051b7d1918300.1645180746.jpg",
+                "https://pusiknas.polri.go.id/web_pusiknas/berita/1762158877879.png"
+            ];
+
+            let acak = Math.floor(Math.random() * daftarSkill.length);
+            let skillPilihan = daftarSkill[acak];
+            let gambarPilihan = daftarGambar[acak];
+
+            // Mengubah teks dan gambar sesuai indeks acak yang didapat
+            document.getElementById("hasilSkill").innerText = nama + ", skill unikmu: " + skillPilihan;
+            document.getElementById("fotoSkill").src = gambarPilihan;
+        }
+    </script>
+</body>
+</html>
